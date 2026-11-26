@@ -51,7 +51,7 @@ fi
 
 mapfile -t php_services < <(
     docker compose -f "$compose_file" config --services |
-        awk '/^php[0-9]*$/ { print }' |
+        awk '/^php\w*$/ { print }' |
         sort
 )
 
